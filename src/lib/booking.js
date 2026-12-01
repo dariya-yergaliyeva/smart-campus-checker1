@@ -32,3 +32,18 @@ export function canBook({ start, end, now, blocked, bookings }) {
   //bookings.push({ start, end });
   return true;
 }
+
+export const MAX_DURATION_MINUTES = 120;
+
+/**
+ * User-facing feedback for a request longer than 120 minutes (Issue #1).
+ * Returns null when the duration is within the limit.
+ * Does not change any booking decision; canBook stays the single source of truth.
+ */
+export function durationTooLongMessage(start, end) {
+  const duration = end - start;
+  if (duration > MAX_DURATION_MINUTES) {
+    return `Booking is too long: ${duration} minutes requested, maximum is ${MAX_DURATION_MINUTES} minutes.`;
+  }
+  return null;
+}
