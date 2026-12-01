@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Building2, Clock, CalendarDays, Search } from 'lucide-react';
-import { canBook } from '@/lib/booking';
+import { canBook, durationTooLongMessage } from '@/lib/booking';
 import { parseTime, formatTime } from '@/lib/time';
 import { ROOM_FIXTURES } from '@/data/roomFixtures';
 import { TimePicker } from '@/components/TimePicker';
@@ -30,7 +30,7 @@ export default function App() {
       setAvailability(null);
       return;
     }
-
+    setEndError(durationTooLongMessage(start, end) ?? undefined);
     setAvailability(
       canBook({
         start,
