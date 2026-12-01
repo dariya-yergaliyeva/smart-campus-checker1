@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { canBook } from './booking.js'; 
+
+import { canBook, durationTooLongMessage } from './booking.js';
+
 import { ROOM_FIXTURES } from '@/data/roomFixtures';
 
 const NOW = ROOM_FIXTURES.now;
@@ -124,5 +126,26 @@ describe('canBook', () => {
     expect(Object.isFrozen(ROOM_FIXTURES.bookings)).toBe(true);
     expect(run({ start: 660, end: 720 })).toBe(true);
     expect(JSON.stringify(ROOM_FIXTURES)).toBe(before);
+  });
+});
+
+describe('durationTooLongMessage (Issue #2 regression)', () => {
+  it('720-841 (121 min): message shown, canBook false, bookings untouched', () => {
+    const bookings = [{ start: 600, end: 660 }];
+    const before = snapshot(bookings);
+    expect(durationTooLongMessage(720, 841)).toBe(
+      'Booking is too long: 121 minutes requested, maximum is 120 minutes.'
+    );
+    expect(run({ start: 720, end: 841, bookings })).toBe(false);
+    expect(bookings).toEqual(before);
+  });
+
+  it('720-840 (exactly 120 min): null', () => {
+    expect(durationTooLongMessage(720, 840)).toBeNull();
+  });
+
+  it('720-720 (0 min): null, canBook false', () => {
+    expect(durationTooLongMessage(720, 720)).toBeNull();
+    expect(run({ start: 720, end: 720 })).toBe(false);
   });
 });
