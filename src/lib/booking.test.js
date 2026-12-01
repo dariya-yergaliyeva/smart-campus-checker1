@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { canBook } from './booking.js';
+import { canBook } from './booking.js'; 
 import { ROOM_FIXTURES } from '@/data/roomFixtures';
 
 const NOW = ROOM_FIXTURES.now;
